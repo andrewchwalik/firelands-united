@@ -70,15 +70,19 @@ document.addEventListener("DOMContentLoaded", () => {
   })();
 
   // Ensure nav merch links have an inner label for layered jersey styling.
-  document.querySelectorAll("a.nav-merch").forEach((link) => {
-    if (link.querySelector(".nav-merch-label")) return;
-    const labelText = (link.textContent || "Merch").trim() || "Merch";
-    link.textContent = "";
-    const label = document.createElement("span");
-    label.className = "nav-merch-label";
-    label.textContent = labelText;
-    link.appendChild(label);
-  });
+  function styleNavMerchLinks(root) {
+    root.querySelectorAll("a.nav-merch").forEach((link) => {
+      if (link.querySelector(".nav-merch-label")) return;
+      const labelText = (link.textContent || "Merch").trim() || "Merch";
+      link.textContent = "";
+      const label = document.createElement("span");
+      label.className = "nav-merch-label";
+      label.textContent = labelText;
+      link.appendChild(label);
+    });
+  }
+
+  styleNavMerchLinks(document);
 
   const SCHEDULE_PAGE_SOURCES = [
     { url: "/mens-schedule/", teamLabel: "Men's First Team" },
@@ -1265,16 +1269,32 @@ document.addEventListener("DOMContentLoaded", () => {
   // ----- Hamburger menu -----
   const hamburger = document.getElementById("hamburger-menu");
   const navLinks = document.getElementById("nav-links");
-  const navDropdowns = document.querySelectorAll(".nav-dropdown");
-  const navDropdownToggles = document.querySelectorAll(".nav-dropdown-toggle");
-
   if (hamburger && navLinks) {
+    const closeOtherDropdowns = (except) => {
+      navLinks.querySelectorAll(".nav-dropdown.open").forEach((dropdown) => {
+        if (dropdown !== except) dropdown.classList.remove("open");
+      });
+    };
+
+    // Blog pages start with a usable fallback and follow the canonical home nav
+    // on each load. Keep the original controls and their event listeners.
+    let pendingBlogNav = null;
+    const applyBlogNavWhenIdle = () => {
+      if (!pendingBlogNav || navLinks.classList.contains("show")) return;
+      if (navLinks.contains(document.activeElement) || navLinks.matches(":hover")) return;
+      if (navLinks.innerHTML !== pendingBlogNav.innerHTML) {
+        navLinks.replaceChildren(...Array.from(pendingBlogNav.childNodes));
+      }
+      pendingBlogNav = null;
+    };
+
     hamburger.addEventListener("click", (e) => {
       e.stopPropagation();
       navLinks.classList.toggle("show");
       hamburger.classList.toggle("active");
       if (!navLinks.classList.contains("show")) {
-        navDropdowns.forEach((dropdown) => dropdown.classList.remove("open"));
+        closeOtherDropdowns();
+        applyBlogNavWhenIdle();
       }
       document.body.style.overflow = navLinks.classList.contains("show")
         ? "hidden"
@@ -1285,8 +1305,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
         navLinks.classList.remove("show");
         hamburger.classList.remove("active");
-        navDropdowns.forEach((dropdown) => dropdown.classList.remove("open"));
+        closeOtherDropdowns();
         document.body.style.overflow = "";
+        applyBlogNavWhenIdle();
       }
     });
 
@@ -1294,32 +1315,42 @@ document.addEventListener("DOMContentLoaded", () => {
       if (window.innerWidth > 768) {
         navLinks.classList.remove("show");
         hamburger.classList.remove("active");
-        navDropdowns.forEach((dropdown) => dropdown.classList.remove("open"));
+        closeOtherDropdowns();
         document.body.style.overflow = "";
+        applyBlogNavWhenIdle();
       }
     });
-  }
 
-  if (navDropdownToggles.length > 0) {
-    navDropdownToggles.forEach((toggle) => {
-      toggle.addEventListener("click", (e) => {
-        if (window.innerWidth > 768) return;
-        const parentDropdown = toggle.closest(".nav-dropdown");
-        if (!parentDropdown) return;
-
-        const href = toggle.getAttribute("href");
-        const alreadyOpen = parentDropdown.classList.contains("open");
-        if (alreadyOpen && href) {
-          return;
-        }
-
-        e.preventDefault();
-        navDropdowns.forEach((dropdown) => {
-          if (dropdown !== parentDropdown) dropdown.classList.remove("open");
-        });
-        parentDropdown.classList.toggle("open");
-      });
+    navLinks.addEventListener("click", (e) => {
+      if (window.innerWidth > 768) return;
+      const toggle = e.target.closest(".nav-dropdown-toggle");
+      const parentDropdown = toggle?.closest(".nav-dropdown");
+      if (!parentDropdown) return;
+      if (parentDropdown.classList.contains("open") && toggle.getAttribute("href")) return;
+      e.preventDefault();
+      closeOtherDropdowns(parentDropdown);
+      parentDropdown.classList.toggle("open");
     });
+
+    if (navLinks.hasAttribute("data-use-site-navigation")) {
+      navLinks.addEventListener("pointerleave", applyBlogNavWhenIdle);
+      navLinks.addEventListener("focusout", () => setTimeout(applyBlogNavWhenIdle, 0));
+
+      (async () => {
+        try {
+          const response = await fetch("/home/", { cache: "no-store", redirect: "error" });
+          if (!response.ok) return;
+          const source = new DOMParser().parseFromString(await response.text(), "text/html");
+          const sourceNav = source.querySelector("header.navbar nav#nav-links");
+          if (!sourceNav?.querySelector("a[href]")) return;
+          styleNavMerchLinks(sourceNav);
+          pendingBlogNav = sourceNav;
+          applyBlogNavWhenIdle();
+        } catch {
+          // An unavailable source must not make the article menu unusable.
+        }
+      })();
+    }
   }
 
   // ----- Men's history year tabs -----

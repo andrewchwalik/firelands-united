@@ -14,6 +14,6 @@ This is more than just adding another team — it’s about creating opportunity
 
 Players who join this first squad will help shape the identity, culture, and competitive spirit of the program moving forward. If you are looking for high-level summer competition in a positive, driven environment — and want to represent the Firelands with pride — we encourage you to get involved.
 
-Interested players can submit their information here: <https://forms.gle/6bRJ7Fdy3uzhya3M9>
+**Updated November 2026:** Interested in playing for Firelands United? [Register for the upcoming women’s tryouts](/tryouts/).
 
 The first season starts in early May. Now is the time to be part of history.
