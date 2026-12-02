@@ -1214,10 +1214,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ----- Global ticker (all pages, synced position) -----
   const TICKER_DURATION_MS = 28000;
-  const DEFAULT_TICKER_ITEMS = [
-    "Firelands United launches women's first team for 2026 season",
-    "Firelands United launches women's first team for 2026 season"
-  ];
+  const TRYOUT_TICKER_TEXT = "Register for Dec. 19–20 Tryouts";
+  const DEFAULT_TICKER_ITEMS = [TRYOUT_TICKER_TEXT];
 
   let ticker = document.querySelector(".news-ticker");
   const navbar = document.querySelector(".navbar");
@@ -1236,6 +1234,15 @@ document.addEventListener("DOMContentLoaded", () => {
       const itemB = ticker.getAttribute("data-ticker-text-2");
       const messages = [itemA, itemB].filter(Boolean);
       const activeMessages = messages.length > 0 ? messages : DEFAULT_TICKER_ITEMS;
+      if (activeMessages.every((message) => message === TRYOUT_TICKER_TEXT)) {
+        // One stationary, accessible hit area over the repeating animated text.
+        const registrationLink = document.createElement("a");
+        registrationLink.href = "/tryouts/";
+        registrationLink.setAttribute("aria-label", TRYOUT_TICKER_TEXT);
+        registrationLink.style.cssText = "position:absolute;inset:0 0 0 var(--ticker-cutout, 0px);z-index:4;outline-offset:-2px";
+        tickerTrack.setAttribute("aria-hidden", "true");
+        ticker.appendChild(registrationLink);
+      }
       const baseItems = [];
 
       // Keep the ticker train long enough on every page (including pages with only one headline set).
