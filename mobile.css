@@ -694,12 +694,16 @@
 }
 
 .footer-links-container {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: flex-start;
   text-align: left;
   gap: 14px;
   max-width: 420px;
+}
+
+.footer-logo, .footer-social-column {
+  grid-column: 1 / -1;
 }
 
 .footer-logo {
@@ -722,6 +726,7 @@
 }
 
 .footer-column {
+  min-width: 0;
   width: 100%;
   margin: 6px 0;
 }

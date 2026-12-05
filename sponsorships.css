@@ -24,6 +24,7 @@
 .partner-intro h2 span { color: var(--partner-orange); }
 .partner-intro-copy > p:not(.partner-eyebrow) { margin-top: 22px; }
 .partner-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 30px; }
+.partner-arrow { width: 1em; height: 1em; flex: none; vertical-align: -.08em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .partner-text-link { color: var(--partner-grey); font-weight: 700; font-size: 13px; padding: 6px 0; }
 .partner-audience { padding-left: 48px; border-left: 1px solid #474e5a26; }
 .partner-audience h3 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
@@ -104,18 +105,21 @@
   .partner-page { --partner-gutter: 18px; padding: 40px 0 55px; }
   .partner-audience { border-left: 0; border-top: 1px solid #474e5a26; padding: 28px 0 0; }
   .partner-audience-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }
-  .partner-photo-feature { display: block; padding: 0; min-height: 0; margin-top: 45px; background: transparent; }
-  .partner-feature-photo { position: static; display: block; height: 360px; object-position: 30% center; }
-  .partner-photo-panel { position: relative; width: calc(100% - 18px); max-width: none; margin: -30px 0 0 auto; padding: 28px; }
-  .partner-photo-panel h2 { font-size: 28px; }
+  .partner-photo-feature { display: block; width: calc(100% + 2 * var(--partner-gutter)); padding: 0; min-height: 0; margin-top: 45px; background: transparent; }
+  .partner-feature-photo { position: static; display: block; height: clamp(240px, 67vw, 360px); object-position: 30% center; }
+  .partner-photo-panel { position: relative; width: calc(100% - 36px); max-width: 480px; margin: -60px auto 0; padding: 28px; }
+  .partner-photo-panel h2, .partner-photo-panel .partner-photo-link { display: none; }
+  .partner-photo-panel p:first-of-type { margin-top: 0; }
   .partner-wrap { width: calc(100% - 36px); }
   .partner-intro, .partner-impact, .partner-section-heading, .partner-contact { grid-template-columns: 1fr; }
   .partner-intro { gap: 32px; }
   .partner-impact { padding: 45px 0; gap: 25px; }
   .partner-packages { padding-top: 45px; }
   .partner-section-heading { gap: 22px; margin-bottom: 28px; }
-  .partner-contact { margin-top: 45px; }
-  .partner-contact-details { border-left: 0; border-top: 1px solid #d5ccc0; padding: 28px 0 0; }
+  .partner-contact { margin-top: 45px; gap: 18px; }
+  .partner-contact-details { border: 0; padding: 0; }
+  .partner-contact-details h3, .partner-contact-details p, .partner-contact-details .partner-email { display: none; }
+  .partner-contact-details .partner-button { margin: 0; }
 }
 @media (max-width: 540px) {
   .partner-page h2 { font-size: 30px; }
