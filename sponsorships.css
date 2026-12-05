@@ -108,7 +108,7 @@
   .partner-photo-feature { display: block; width: calc(100% + 2 * var(--partner-gutter)); padding: 0; min-height: 0; margin-top: 45px; background: transparent; }
   .partner-feature-photo { position: static; display: block; height: clamp(240px, 67vw, 360px); object-position: 30% center; }
   .partner-photo-panel { position: relative; width: calc(100% - 36px); max-width: 480px; margin: -60px auto 0; padding: 28px; }
-  .partner-photo-panel h2, .partner-photo-panel .partner-photo-link { display: none; }
+  .partner-photo-panel h2 { display: none; }
   .partner-photo-panel p:first-of-type { margin-top: 0; }
   .partner-wrap { width: calc(100% - 36px); }
   .partner-intro, .partner-impact, .partner-section-heading, .partner-contact { grid-template-columns: 1fr; }
