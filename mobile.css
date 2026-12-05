@@ -689,15 +689,19 @@
 }
 
 /* --- Footer --- */
+html:has(.site-footer) {
+  background-color: #f18a01;
+}
+
 .site-footer {
-  padding: 24px 16px 18px;
+  padding: 24px 16px calc(18px + env(safe-area-inset-bottom, 0px));
 }
 
 .footer-links-container {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: flex-start;
-  text-align: left;
+  text-align: center;
   gap: 14px;
   max-width: 420px;
 }
@@ -726,6 +730,7 @@
 }
 
 .footer-column {
+  text-align: center;
   min-width: 0;
   width: 100%;
   margin: 6px 0;
@@ -759,6 +764,7 @@
 
 .footer-social-links {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 10px;
 }
